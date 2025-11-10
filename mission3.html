@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미션 3. 나만의 슈퍼 실천 룰 정하기</title>
+    <style>
+        /* [이전 mission3.html의 CSS 스타일 코드를 여기에 붙여넣으세요] */
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            background-color: #f9f4e4; /* 연한 노란색 배경 */
+            color: #333;
+            padding: 20px;
+        }
+
+        .mission-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            border: 3px solid #ffaa00; /* 주황색 테두리 */
+        }
+
+        h2 {
+            color: #ffaa00; /* 주황색 제목 */
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            padding-bottom: 10px;
+            border-bottom: 3px dashed #ffaa00;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        /* 테이블 스타일 */
+        .rule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .rule-table th, .rule-table td {
+            border: 1px solid #ffcc66;
+            padding: 15px 10px;
+            text-align: center;
+        }
+
+        .rule-table th {
+            background-color: #fff0d9; /* 연한 주황 배경 */
+            font-weight: bold;
+            color: #d96d00;
+        }
+
+        .rule-table td:nth-child(1) { width: 10%; font-weight: bold; }
+        .rule-table td:nth-child(2) { width: 50%; }
+        .rule-table td:nth-child(3) { width: 40%; }
+
+        /* 입력 필드 스타일 */
+        .rule-table textarea {
+            width: 95%;
+            min-height: 50px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: vertical;
+            font-size: 0.95em;
+        }
+
+        /* 버튼 스타일 */
+        .button-group button, .button-group a {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 5px;
+            text-decoration: none;
+            color: white;
+            display: inline-block;
+        }
+
+        #saveButton {
+            background-color: #4CAF50; /* 녹색 */
+        }
+
+        #saveButton:hover {
+            background-color: #45a049;
+        }
+        
+        #clearButton {
+            background-color: #f44336; /* 빨간색 */
+        }
+
+        #clearButton:hover {
+            background-color: #da190b;
+        }
+        
+        .navigation a {
+             background-color: #808080; /* 회색 */
+        }
+        .navigation a.home {
+             background-color: #ffaa00; /* 주황색 */
+        }
+
+
+        /* 저장 메시지 */
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #008000;
+            min-height: 20px;
+        }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mission-container">
+        <h2>🦸‍♀️ 미션 3. 디지털 확증 편향 예방! 나만의 슈퍼 실천 룰 (Rule) 정하기! 🛡️</h2>
+
+        <h4>
+            내가 앞으로 디지털 생활에서 꾸준히 지킬 수 있는 **가장 중요한 '예방 규칙' 3가지**를 정하고 다짐해 봅시다.<br>
+            (구체적으로! 누가, 무엇을, 어떻게 할지 자세히 적어보세요.)
+        </h4>
+
+        <table class="rule-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>나의 슈퍼 실천 룰 (구체적으로! 누가, 무엇을, 어떻게)</th>
+                    <th>예상되는 효과</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1.</td>
+                    <td><textarea id="rule1" placeholder="예: 매일 뉴스를 볼 때, '찬성하는 의견 기사' 1개를 읽으면, '반대하는 의견 기사' 1개를 꼭 이어서 읽는다."></textarea></td>
+                    <td><textarea id="effect1" placeholder="예: 균형 잡힌 시각을 갖고, 반대 의견의 논리도 이해할 수 있다."></textarea></td>
+                </tr>
+                <tr>
+                    <td>2.</td>
+                    <td><textarea id="rule2" placeholder="두 번째 규칙을 작성해 주세요."></textarea></td>
+                    <td><textarea id="effect2" placeholder="이 규칙을 지키면 어떤 점이 좋을지 적어주세요."></textarea></td>
+                </tr>
+                <tr>
+                    <td>3.</td>
+                    <td><textarea id="rule3" placeholder="세 번째 규칙을 작성해 주세요."></textarea></td>
+                    <td><textarea id="effect3" placeholder="이 규칙을 지키면 어떤 점이 좋을지 적어주세요."></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="button-group" style="text-align: center;">
+            <button id="saveButton">저장하고 다짐하기 💪 (브라우저에 저장)</button>
+            <button id="clearButton">초기화 🗑️</button>
+        </div>
+        <div id="message"></div>
+        
+        <div class="navigation">
+            <a href="mission2.html" class="nav-button prev">👈 이전 미션으로 (2/3)</a>
+            <a href="index.html" class="nav-button home">🏠 활동지 마무리 (처음으로)</a>
+        </div>
+
+
+    </div>
+
+    <script>
+        const ruleIds = ['rule1', 'effect1', 'rule2', 'effect2', 'rule3', 'effect3'];
+
+        function loadRules() {
+            ruleIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    const savedValue = localStorage.getItem(id);
+                    if (savedValue) {
+                        element.value = savedValue;
+                    }
+                }
+            });
+        }
+
+        function saveRules() {
+            ruleIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    localStorage.setItem(id, element.value.trim());
+                }
+            });
+
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = '✅ 나의 슈퍼 실천 룰이 저장되었습니다! 꼭 지키기로 다짐! ✅';
+            setTimeout(() => {
+                messageDiv.textContent = '';
+            }, 3000);
+        }
+
+        function clearRules() {
+            if (confirm("정말로 모든 내용을 초기화하고 저장된 기록을 지우시겠습니까?")) {
+                ruleIds.forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.value = '';
+                    }
+                    localStorage.removeItem(id);
+                });
+                document.getElementById('message').textContent = '📝 활동지가 깨끗하게 초기화되었습니다.';
+            }
+        }
+
+        // 이벤트 리스너 연결
+        document.addEventListener('DOMContentLoaded', loadRules);
+        document.getElementById('saveButton').addEventListener('click', saveRules);
+        document.getElementById('clearButton').addEventListener('click', clearRules);
+    </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미션 1. '나만의 동굴' 탈출하기!</title>
+    <style>
+        /* [이전 mission1.html의 CSS 스타일 코드를 여기에 붙여넣으세요] */
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        .mission-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #ff69b4; /* 핑크색 제목 */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #ff69b4;
+            padding-bottom: 10px;
+        }
+
+        /* 표 스타일 */
+        .check-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .check-table th, .check-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .check-table th {
+            background-color: #ffe4e1; /* 연한 핑크 배경 */
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+
+        .check-table td:first-child {
+            width: 60%;
+        }
+
+        .check-table td:nth-child(2), .check-table td:nth-child(3) {
+            width: 20%;
+            text-align: center;
+        }
+
+        /* 라디오 버튼 숨기기 및 커스텀 스타일 */
+        input[type="radio"] {
+            display: none;
+        }
+
+        .radio-label {
+            display: inline-block;
+            cursor: pointer;
+            padding: 5px 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        /* ❌ (네) 선택 시 스타일 */
+        input[value="X"]:checked + .radio-label {
+            background-color: #ff4d4d; /* 빨간색 배경 */
+            color: white;
+            border-color: #ff4d4d;
+        }
+
+        /* ⭕ (아니오) 선택 시 스타일 */
+        input[value="O"]:checked + .radio-label {
+            background-color: #32cd32; /* 녹색 배경 */
+            color: white;
+            border-color: #32cd32;
+        }
+
+        /* 버튼 스타일 */
+        .button-group button, .button-group a {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+        }
+        
+        #checkButton {
+            background-color: #00bfff; /* 하늘색 */
+            display: block;
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        #checkButton:hover {
+            background-color: #1e90ff;
+        }
+
+        .nav-button {
+            background-color: #808080; /* 회색 */
+        }
+        .nav-button.next {
+            background-color: #ff69b4; /* 다음 버튼은 핑크색 */
+        }
+
+        /* 결과 표시 영역 */
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            min-height: 50px;
+        }
+
+        .result-safe {
+            background-color: #e6ffe6;
+            color: #32cd32;
+            border: 2px solid #32cd32;
+        }
+
+        .result-alert {
+            background-color: #ffcccc;
+            color: #ff4d4d;
+            border: 2px solid #ff4d4d;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mission-container">
+        <h2>🌈 미션 1. '나만의 동굴' 탈출하기! (필터 버블 체크) 🛡️</h2>
+
+        <table class="check-table">
+            <thead>
+                <tr>
+                    <th>질문 (체크리스트)</th>
+                    <th>네 (❌)</th>
+                    <th>아니오 (⭕)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. 내가 주로 보는 유튜브 채널이나 SNS 계정의 정치적 성향이 한쪽으로 치우쳐 있다.</td>
+                    <td>
+                        <input type="radio" id="q1_x" name="q1" value="X"><label for="q1_x" class="radio-label">❌</label>
+                    </td>
+                    <td>
+                        <input type="radio" id="q1_o" name="q1" value="O"><label for="q1_o" class="radio-label">⭕</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2. 알고리즘이 추천해 준 영상이나 기사가 내가 이미 생각하고 있는 내용과 거의 똑같다.</td>
+                    <td>
+                        <input type="radio" id="q2_x" name="q2" value="X"><label for="q2_x" class="radio-label">❌</label>
+                    </td>
+                    <td>
+                        <input type="radio" id="q2_o" name="q2" value="O"><label for="q2_o" class="radio-label">⭕</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3. 나와 의견이 다른 사람의 댓글이나 게시물은 읽지 않고 바로 넘기거나 '화나요'를 누른다.</td>
+                    <td>
+                        <input type="radio" id="q3_x" name="q3" value="X"><label for="q3_x" class="radio-label">❌</label>
+                    </td>
+                    <td>
+                        <input type="radio" id="q3_o" name="q3" value="O"><label for="q3_o" class="radio-label">⭕</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>4. 새로운 정보를 검색할 때, 내가 원하는 결과가 나올 때까지 검색어를 바꾸지 않는다.</td>
+                    <td>
+                        <input type="radio" id="q4_x" name="q4" value="X"><label for="q4_x" class="radio-label">❌</label>
+                    </td>
+                    <td>
+                        <input type="radio" id="q4_o" name="q4" value="O"><label for="q4_o" class="radio-label">⭕</label>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button id="checkButton">결과 확인하기!</button>
+
+        <div id="result">
+            </div>
+
+        <div class="navigation">
+            <a href="index.html" class="nav-button">🏠 처음으로</a>
+            <a href="mission2.html" class="nav-button next">다음 미션으로 (2/3) 👉</a>
+        </div>
+
+    </div>
+
+    <script>
+        // [이전 mission1.html의 JavaScript 코드를 여기에 붙여넣으세요]
+        document.getElementById('checkButton').addEventListener('click', function() {
+            const questions = ['q1', 'q2', 'q3', 'q4'];
+            let xCount = 0;
+            let totalChecked = 0;
+            const resultDiv = document.getElementById('result');
+
+            // 각 질문을 순회하며 '네(X)' 체크 개수를 셉니다.
+            questions.forEach(qName => {
+                const checkedValue = document.querySelector(`input[name="${qName}"]:checked`)?.value;
+                if (checkedValue) {
+                    totalChecked++;
+                    if (checkedValue === 'X') {
+                        xCount++;
+                    }
+                }
+            });
+
+            // 모든 질문에 응답했는지 확인
+            if (totalChecked < questions.length) {
+                resultDiv.className = 'result-alert';
+                resultDiv.innerHTML = "⚠️ **앗! 모든 질문에 응답해 주세요.** ⚠️";
+                return;
+            }
+
+            // 결과 판정 및 출력
+            resultDiv.classList.remove('result-safe', 'result-alert');
+
+            if (xCount >= 3) {
+                // 3개 이상 ❌일 경우
+                resultDiv.className = 'result-alert';
+                resultDiv.innerHTML = `✨ 결과: **❌ ${xCount}개**<br>
+                                        🚨 **필터 버블 경보 발령!** 지금 당장 탈출해야 해요! 🚨<br>
+                                        👉 의식적으로 반대 의견을 찾아보고 시야를 넓혀야 합니다!`;
+            } else if (xCount >= 1 && xCount <= 2) {
+                // 1~2개 ❌일 경우
+                resultDiv.className = 'result-safe';
+                resultDiv.innerHTML = `✨ 결과: **❌ ${xCount}개**<br>
+                                        🙂 **주의 단계!** 아직 괜찮지만, 편향될 위험이 있어요.<br>
+                                        👉 계속해서 다양한 정보를 탐색하도록 노력해 주세요!`;
+            } else {
+                // 0개 ❌일 경우
+                resultDiv.className = 'result-safe';
+                resultDiv.innerHTML = `✨ 결과: **❌ 0개**<br>
+                                        🌟 **안전 단계!** 균형 잡힌 정보 생활을 하고 있네요!<br>
+                                        👉 이 좋은 습관을 계속 유지해 주세요!`;
+            }
+        });
+    </script>
+</body>
+</html>
